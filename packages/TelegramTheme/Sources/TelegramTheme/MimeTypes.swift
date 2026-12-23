@@ -1,5 +1,6 @@
 import Foundation
 import SwiftSignalKit
+import PlatformServices
 
 private struct MimeTables {
     let byExtension: [String: String]
@@ -60,7 +61,7 @@ public func resourceType(mimeType: String) -> Signal<String?, NoError> {
 }
 
 public func MIMEType(_ path: String, isExt: Bool = false) -> String {
-    let fileExtension = isExt ? path.lowercased() : path.nsstring.pathExtension.lowercased()
+    let fileExtension = isExt ? path.lowercased() : path.portablePathExtension.lowercased()
     let fallback = "application/octet-stream"
     guard !fileExtension.isEmpty else {
         return !isExt && path.isDirectory ? "application/zip" : fallback
