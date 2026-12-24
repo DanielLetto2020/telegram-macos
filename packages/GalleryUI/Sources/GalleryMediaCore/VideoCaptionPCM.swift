@@ -1,16 +1,16 @@
 import Foundation
 
-struct VideoCaptionAudioWindow {
-    static let timescale: Int32 = 16000
-    let range: Range<Double>
-    let origin: Double
-    let sampleRange: Range<Int>
+public struct VideoCaptionAudioWindow {
+    public static let timescale: Int32 = 16000
+    public let range: Range<Double>
+    public let origin: Double
+    public let sampleRange: Range<Int>
 
-    var seekSeconds: Double? {
+    public var seekSeconds: Double? {
         range.lowerBound > 0.2 ? range.lowerBound - 0.2 : nil
     }
 
-    init?(_ range: Range<Double>, origin: Double? = nil) {
+    public init?(_ range: Range<Double>, origin: Double? = nil) {
         let start = origin ?? range.lowerBound
         guard start >= 0, range.lowerBound >= start, !range.isEmpty, range.upperBound - start <= 91 else { return nil }
         let first = Int(((range.lowerBound - start) * Double(Self.timescale)).rounded())
@@ -21,13 +21,13 @@ struct VideoCaptionAudioWindow {
         self.sampleRange = first ..< end
     }
 
-    func segment(start: Double, end: Double) -> Self? {
+    public func segment(start: Double, end: Double) -> Self? {
         guard start <= end, end > range.lowerBound, start < range.upperBound else { return nil }
         return Self(max(range.lowerBound, start - 1) ..< min(range.upperBound, end + 1), origin: origin)
     }
 }
 
-struct VideoCaptionPCM {
+public struct VideoCaptionPCM {
     private let firstSample: Int
     private var inputRate = 0
     private var channelCount = 0
@@ -37,11 +37,11 @@ struct VideoCaptionPCM {
     private var partialSum = 0
     private var partialCount = 0
 
-    init(window: VideoCaptionAudioWindow? = nil) {
+    public init(window: VideoCaptionAudioWindow? = nil) {
         firstSample = window?.sampleRange.lowerBound ?? 0
     }
 
-    mutating func mix(_ data: Data, channels: Int, sampleCount: Int, sampleRate: Int, pts: Double, start: Double, into samples: inout [Float]) -> Bool {
+    public mutating func mix(_ data: Data, channels: Int, sampleCount: Int, sampleRate: Int, pts: Double, start: Double, into samples: inout [Float]) -> Bool {
         guard pts.isFinite, start.isFinite, abs(pts - start) < 1e9, (1...8).contains(channels),
               (8000...192000).contains(sampleRate), (1...262144).contains(sampleCount),
               data.count == sampleCount * channels * 2 else { return false }

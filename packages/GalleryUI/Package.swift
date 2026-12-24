@@ -5,6 +5,8 @@ import PackageDescription
 let recognition: [Target] = [
     .target(name: "GalleryRecognitionModel"),
     .testTarget(name: "GalleryRecognitionModelTests", dependencies: ["GalleryRecognitionModel"]),
+    .target(name: "GalleryMediaCore"),
+    .testTarget(name: "GalleryMediaCoreTests", dependencies: ["GalleryMediaCore"]),
 ]
 
 #if os(macOS)
@@ -43,6 +45,7 @@ package = Package(
     platforms: [.macOS(.v10_13)],
     products: [
         .library(name: "GalleryUI", targets: ["GalleryUI"]),
+        .library(name: "GalleryMediaCore", targets: ["GalleryMediaCore"]),
     ],
     dependencies: [
         .package(name: "LockdownMode", path: "../LockdownMode"),
@@ -55,6 +58,7 @@ package = Package(
             name: "GalleryUI",
             dependencies: [
                 "GalleryRecognitionModel",
+                "GalleryMediaCore",
                 .product(name: "LockdownDialogs", package: "LockdownMode"),
                 .product(name: "LockdownMode", package: "LockdownMode"),
                 .product(name: "LoomCore", package: "Loom"),
@@ -86,11 +90,16 @@ package = Package(
     ]
 )
 } else {
-package = Package(name: "GalleryUI", targets: recognition + [
-    .target(name: "GalleryUI", path: "Sources/GalleryUI/VideoCaptions",
-            exclude: ["VideoCaptionTiming.swift", "VideoCaptionsAudioSource.swift", "VideoCaptionsController.swift"]),
-    .testTarget(name: "GalleryUITests", dependencies: ["GalleryUI"], path: "Tests/GalleryUITests/VideoCaptions"),
-    .target(name: "FilePreviewRules"),
-    .testTarget(name: "FilePreviewRulesTests", dependencies: ["FilePreviewRules"]),
-])
+package = Package(
+    name: "GalleryUI",
+    products: [
+        .library(name: "GalleryUI", targets: ["GalleryUI"]),
+        .library(name: "GalleryMediaCore", targets: ["GalleryMediaCore"]),
+    ],
+    targets: recognition + [
+        .target(name: "GalleryUI", dependencies: ["GalleryMediaCore"], path: "Sources/GalleryUI", sources: ["GalleryMediaCoreExports.swift"]),
+        .target(name: "FilePreviewRules"),
+        .testTarget(name: "FilePreviewRulesTests", dependencies: ["FilePreviewRules"]),
+    ]
+)
 }

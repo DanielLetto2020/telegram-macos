@@ -1,6 +1,6 @@
 import Foundation
 import XCTest
-@testable import GalleryUI
+@testable import GalleryMediaCore
 
 final class HLSNativePartFileTests: XCTestCase {
     func testPartMatchesBothRangesAndReplacesAnExistingFile() throws {

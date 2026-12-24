@@ -1,5 +1,5 @@
 {
-  "total": 166,
+  "total": 168,
   "packages": [
     "ApiCredentials",
     "AppAnalytics",
@@ -53,7 +53,7 @@
     "EntertainmentUI": ["PickerHitTest"],
     "FeatureScreensUI": ["CrashSignalMarker"],
     "FoundationUtils": ["FoundationUtils"],
-    "GalleryUI": ["FilePreviewRules", "GalleryRecognitionModel"],
+    "GalleryUI": ["FilePreviewRules", "GalleryMediaCore", "GalleryRecognitionModel"],
     "HLSPlayback": ["HLSPlayback"],
     "HTMLBubbles": ["HTMLBubblePolicy"],
     "HiddenChats": ["HiddenChats", "HiddenSpace", "HiddenSpaceArgon2"],

@@ -1,5 +1,5 @@
 import XCTest
-@testable import GalleryUI
+@testable import GalleryMediaCore
 
 final class VideoCaptionPCMTests: XCTestCase {
     func testHLSAndLocalFramesUseTheSameSampleGrid() throws {
