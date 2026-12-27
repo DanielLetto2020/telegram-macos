@@ -394,10 +394,28 @@ public final class LoomSkinBoxChrome {
         }
         guard case let .record(spec)? = placement, spec["kind"]?.asString == "layer" || spec["top"] != nil, screen.onContentHeight == nil else { return }
         var last = screen.listHeight
+        var isUpdatingHeight = false
+        var pendingHeight: CGFloat?
         screen.onContentHeight = { height in
-            guard height != last else { return }
-            last = height
-            refresh()
+            guard height.isFinite, abs(height - last) > 0.001 else { return }
+            if isUpdatingHeight {
+                pendingHeight = height
+                return
+            }
+            isUpdatingHeight = true
+            defer {
+                isUpdatingHeight = false
+                pendingHeight = nil
+            }
+            var visited = [last]
+            var next: CGFloat? = height
+            while let target = next, visited.count < 4, !visited.contains(where: { abs($0 - target) <= 0.001 }) {
+                last = target
+                visited.append(target)
+                pendingHeight = nil
+                refresh()
+                next = pendingHeight
+            }
         }
     }
 }
